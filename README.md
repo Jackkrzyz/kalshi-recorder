@@ -38,16 +38,21 @@ Replace `your-key-id` with the ID Kalshi gives you. Keep `.env` and `api.txt` pr
 
 Open `app.py` and change the `ticker` value to the market you want to record.
 A ticker is the market's exact code. Use an active market.
-
-```python
-ticker = "YOUR_MARKET_CODE"
+Find the ticker through a market's url:
+```
+https://kalshi.com/markets/kxbtcd/bitcoin-price-abovebelow/kxbtcd-26nov3017?op_market_ticker=KXBTCD-26NOV3017-T58499.99
+```
+Ticker:
+```
+KXBTCD-26NOV3017-T58499.99
 ```
 
-Start the program:
+Start the program and enter your ticker:
 
 ```bash
 python app.py
 ```
+
 
 The terminal shows the six highest buy prices for each side. Longer bars mean more contracts at that price.
 
@@ -56,6 +61,9 @@ The history count includes trades saved in earlier runs. The live counts start a
 Press Ctrl+C to stop. If past trades are still downloading, stopping may take a while.
 
 ## Saved files
+
+The program continuously records orderbook snapshots through a Kalshi API websocket.
+Market trade history is indexed and recorded backwards in the background.
 
 Data is saved in the `data` folder:
 

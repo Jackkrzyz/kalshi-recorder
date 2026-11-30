@@ -41,9 +41,8 @@ if __name__ == "__main__":
     # Read the key ID and private key path from .env.
     load_dotenv()
 
-    # Choose the market to record here.
-    ticker = "KXBTC15M-26NOV300000-00"
-    # ticker = input("Enter ticker: ").strip().upper()
+    ticker = input("Enter ticker: ").strip().upper()
+    
     # This flag tells the trade worker when to stop.
     stop = threading.Event()
     

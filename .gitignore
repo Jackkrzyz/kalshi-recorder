@@ -2,3 +2,4 @@ data/
 .env
 api.txt
 recorder_errors.log
+*.log

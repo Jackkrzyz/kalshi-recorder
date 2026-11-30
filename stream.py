@@ -5,6 +5,7 @@ import logging
 import os
 import time
 import uuid
+import websockets.exceptions
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,7 +18,7 @@ WS_URL = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
 
 logging.basicConfig(
     filename="recorder_errors.log",
-    level=logging.ERROR,
+    level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
 )
 
@@ -46,6 +47,25 @@ def auth_headers(private_key):
         "KALSHI-ACCESS-SIGNATURE": base64.b64encode(signature).decode(),
     }
 
+async def record_with_reconnect(ticker):
+    delay = 1
+
+    while True:
+        started = time.monotonic()
+
+        try:
+            await record_stream(ticker)
+            logging.warning("WebSocket closed normally")
+        except (OSError, TimeoutError, websockets.exceptions.WebSocketException):
+            logging.exception("WebSocket connection failed")
+
+        # A connection that lasted a minute counts as stable.
+        if time.monotonic() - started >= 60:
+            delay = 1
+
+        print(f"Disconnected; reconnecting in {delay} seconds...")
+        await asyncio.sleep(delay)
+        delay = min(delay * 2, 30)
 
 async def record_stream(ticker):
     private_key = serialization.load_pem_private_key(

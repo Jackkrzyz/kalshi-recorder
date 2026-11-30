@@ -137,3 +137,1164 @@ Traceback (most recent call last):
   File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 323, in recv
     raise self.close_exc
 websockets.exceptions.ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received
+2026-11-29 23:10:27,685 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_stream_with_reconnect(ticker))
+                ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+AttributeError: module 'stream' has no attribute 'record_stream_with_reconnect'. Did you mean: 'record_with_reconnect'?
+2026-11-29 23:11:29,740 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 98, in record_stream
+    async for raw_message in websocket:
+    ...<18 lines>...
+            raise RuntimeError(f"Kalshi subscription error: {message}")
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 299, in recv
+    return await self.recv_messages.get(decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/messages.py", line 160, in get
+    frame = await self.frames.get(not self.closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/messages.py", line 54, in get
+    await self.get_waiter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_with_reconnect(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 59, in record_with_reconnect
+    except (OSError, TimeoutError, websockets.exceptions.WebSocketException):
+                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/imports.py", line 93, in __getattr__
+    raise AttributeError(f"module {package!r} has no attribute {name!r}")
+AttributeError: module 'websockets' has no attribute 'exceptiones'
+2026-11-29 23:12:51,530 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/selector_events.py", line 980, in _read_ready__get_buffer
+    nbytes = self._sock.recv_into(buf)
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 98, in record_stream
+    async for raw_message in websocket:
+    ...<18 lines>...
+            raise RuntimeError(f"Kalshi subscription error: {message}")
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent
+2026-11-29 23:16:48,438 ERROR unhandled exception during asyncio.run() shutdown
+task: <Task finished name='Task-1' coro=<record_with_reconnect() done, defined at /home/jack/projects/school/cs193/kalshi-recorder/stream.py:50> exception=AttributeError("module 'websockets' has no attribute 'exceptiones'")>
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 98, in record_stream
+    async for raw_message in websocket:
+    ...<18 lines>...
+            raise RuntimeError(f"Kalshi subscription error: {message}")
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 299, in recv
+    return await self.recv_messages.get(decode)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/messages.py", line 160, in get
+    frame = await self.frames.get(not self.closed)
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/messages.py", line 54, in get
+    await self.get_waiter
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 586, in __aexit__
+    return await self.connection.__aexit__(exc_type, exc_value, traceback)
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 222, in __aexit__
+    await self.close(CloseCode.INTERNAL_ERROR)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 643, in close
+    async with self.send_context():
+               ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/contextlib.py", line 221, in __aexit__
+    await anext(self.gen)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 947, in send_context
+    await asyncio.shield(self.connection_lost_waiter)
+asyncio.exceptions.CancelledError
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 59, in record_with_reconnect
+    except (OSError, TimeoutError, websockets.exceptiones.WebSocketException):
+                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/imports.py", line 93, in __getattr__
+    raise AttributeError(f"module {package!r} has no attribute {name!r}")
+AttributeError: module 'websockets' has no attribute 'exceptiones'
+2026-11-29 23:16:50,120 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:16:50,124 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 38, in <module>
+    asyncio.run(stream.record_with_reconnect(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 59, in record_with_reconnect
+    except (OSError, TimeoutError, websockets.exceptiones.WebSocketException):
+                                   ^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/imports.py", line 93, in __getattr__
+    raise AttributeError(f"module {package!r} has no attribute {name!r}")
+AttributeError: module 'websockets' has no attribute 'exceptiones'
+2026-11-29 23:17:04,130 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:17:04,131 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-11-29 23:17:05,146 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-11-29 23:17:07,159 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-11-29 23:17:09,142 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:17:11,174 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-11-29 23:17:14,161 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:17:34,658 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Read timed out. (read timeout=10)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Read timed out. (read timeout=10)
+2026-11-29 23:17:39,673 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:17:45,292 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/usr/lib/python3.13/asyncio/selector_events.py", line 980, in _read_ready__get_buffer
+    nbytes = self._sock.recv_into(buf)
+ConnectionResetError: [Errno 104] Connection reset by peer
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 98, in record_stream
+    async for raw_message in websocket:
+    ...<18 lines>...
+            raise RuntimeError(f"Kalshi subscription error: {message}")
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: no close frame received or sent
+2026-11-29 23:18:01,320 ERROR WebSocket connection failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 57, in record_with_reconnect
+    await record_stream(ticker)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 82, in record_stream
+    async with connect(
+               ~~~~~~~^
+        WS_URL,
+        ^^^^^^^
+        additional_headers=auth_headers(private_key),
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+    ) as websocket:
+    ^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 576, in __aenter__
+    self.connection = await self
+                      ^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 524, in connect
+    connection = await self.open_tcp_connection()
+                 ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/client.py", line 445, in open_tcp_connection
+    _, connection = await loop.create_connection(factory, **kwargs)
+                    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1117, in create_connection
+    infos = await self._ensure_resolved(
+            ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        (host, port), family=family,
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        type=socket.SOCK_STREAM, proto=proto, flags=flags, loop=self)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 1500, in _ensure_resolved
+    return await loop.getaddrinfo(host, port, family=family, type=type,
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+                                  proto=proto, flags=flags)
+                                  ^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 939, in getaddrinfo
+    return await self.run_in_executor(
+           ^^^^^^^^^^^^^^^^^^^^^^^^^^^
+        None, getaddr_func, host, port, family, type, proto, flags)
+        ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/concurrent/futures/thread.py", line 59, in run
+    result = self.fn(*self.args, **self.kwargs)
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+2026-11-29 23:18:03,714 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 540, in _make_request
+    response = conn.getresponse()
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 638, in getresponse
+    httplib_response = super().getresponse()
+  File "/usr/lib/python3.13/http/client.py", line 1459, in getresponse
+    response.begin()
+    ~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 336, in begin
+    version, status, reason = self._read_status()
+                              ~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/http/client.py", line 297, in _read_status
+    line = str(self.fp.readline(_MAXLINE + 1), "iso-8859-1")
+               ~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 719, in readinto
+    return self._sock.recv_into(b)
+           ~~~~~~~~~~~~~~~~~~~~^^^
+  File "/usr/lib/python3.13/ssl.py", line 1304, in recv_into
+    return self.read(nbytes, buffer)
+           ~~~~~~~~~^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/ssl.py", line 1138, in read
+    return self._sslobj.read(len, buffer)
+           ~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^
+TimeoutError: The read operation timed out
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 510, in increment
+    raise reraise(type(error), error, _stacktrace)
+          ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/util.py", line 39, in reraise
+    raise value
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 542, in _make_request
+    self._raise_timeout(err=e, url=url, timeout_value=read_timeout)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 373, in _raise_timeout
+    raise ReadTimeoutError(
+        self, url, f"Read timed out. (read timeout={timeout_value})"
+    ) from err
+urllib3.exceptions.ReadTimeoutError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Read timed out. (read timeout=10)
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 742, in send
+    raise ReadTimeout(e, request=request)
+requests.exceptions.ReadTimeout: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Read timed out. (read timeout=10)
+2026-11-29 23:18:08,734 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+2026-11-29 23:18:13,751 ERROR REST trade pull failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 239, in _new_conn
+    sock = connection.create_connection(
+        (self._dns_host, self.port),
+    ...<2 lines>...
+        socket_options=self.socket_options,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/connection.py", line 60, in create_connection
+    for res in socket.getaddrinfo(host, port, family, socket.SOCK_STREAM):
+               ~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/socket.py", line 977, in getaddrinfo
+    for res in _socket.getaddrinfo(host, port, family, type, proto, flags):
+               ~~~~~~~~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+socket.gaierror: [Errno -3] Temporary failure in name resolution
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 793, in urlopen
+    response = self._make_request(
+        conn,
+    ...<10 lines>...
+        **response_kw,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 494, in _make_request
+    raise new_e
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 470, in _make_request
+    self._validate_conn(conn)
+    ~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 1125, in _validate_conn
+    conn.connect()
+    ~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 827, in connect
+    self.sock = sock = self._new_conn()
+                       ~~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connection.py", line 246, in _new_conn
+    raise NameResolutionError(self.host, self, e) from e
+urllib3.exceptions.NameResolutionError: HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 696, in send
+    resp = conn.urlopen(
+        method=request.method,
+    ...<9 lines>...
+        chunked=chunked,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/connectionpool.py", line 847, in urlopen
+    retries = retries.increment(
+        method, url, error=new_e, _pool=self, _stacktrace=sys.exc_info()[2]
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/urllib3/util/retry.py", line 555, in increment
+    raise MaxRetryError(_pool, url, reason) from reason  # type: ignore[arg-type]
+    ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+urllib3.exceptions.MaxRetryError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))
+
+During handling of the above exception, another exception occurred:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 17, in record_trades
+    recorder.pull_trades(ticker)
+    ~~~~~~~~~~~~~~~~~~~~^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/recorder.py", line 68, in pull_trades
+    response = session.get(
+        BASE_URL + "/markets/trades",
+        params=params,
+        timeout=10,
+    )
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 671, in get
+    return self.request("GET", url, params=params, **kwargs)
+           ~~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 651, in request
+    resp = self.send(prep, **send_kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/sessions.py", line 784, in send
+    r = adapter.send(request, **kwargs)
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/requests/adapters.py", line 729, in send
+    raise ConnectionError(e, request=request)
+requests.exceptions.ConnectionError: HTTPSConnectionPool(host='external-api.kalshi.com', port=443): Max retries exceeded with url: /trade-api/v2/markets/trades?ticker=KXNFLGAME-26NOV29LVCLE-CLE&limit=1000&min_ts=1796011835 (Caused by NameResolutionError("HTTPSConnection(host='external-api.kalshi.com', port=443): Failed to resolve 'external-api.kalshi.com' ([Errno -3] Temporary failure in name resolution)"))

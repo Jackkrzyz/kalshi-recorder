@@ -7,12 +7,18 @@ import threading
 import asyncio
 import logging
 import stream
+import requests
 
 from dotenv import load_dotenv
 
 def record_trades(ticker, stop):
     while not stop.is_set():
-        recorder.pull_trades(ticker)
+        try:
+            recorder.pull_trades(ticker)
+        except requests.RequestException:
+            logging.exception("REST trade pull failed")
+            print("Trade pull failed; retrying in 5 seconds...")
+
         stop.wait(5)
 
 if __name__ == "__main__":
@@ -29,7 +35,7 @@ if __name__ == "__main__":
     trade_thread.start()
 
     try:
-        asyncio.run(stream.record_stream(ticker))
+        asyncio.run(stream.record_with_reconnect(ticker))
     except KeyboardInterrupt:
         print("Recording stopped")
     except Exception:

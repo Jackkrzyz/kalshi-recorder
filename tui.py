@@ -8,6 +8,12 @@ sequence = None
 trades = 0
 updates = 0
 contracts = Decimal("0")
+history_count = None
+
+
+def history_saved(count):
+    global history_count
+    history_count = count
 
 def connection (text):
     global status, sequence
@@ -26,21 +32,21 @@ def record(message):
         trades += 1
         contracts += Decimal(data["count_fp"])
 
-    elif kind == "oderbook_snapshot":
+    elif kind == "orderbook_snapshot":
         for side in ("yes", "no"):
             book[side] = {
                 Decimal(price): Decimal(quantity)
-                for price, quantity in data[f"{side}_dollars_fp"]
+                for price, quantity in data.get(f"{side}_dollars_fp", [])
             }
         sequence = message["seq"]
-        status = "Live"
+        status = "Live" if any(book.values()) else "Empty book"
     elif kind == "orderbook_delta":
         updates += 1
 
         if sequence is None:
             return
 
-        if message["seq"] != sequnce + 1:
+        if message["seq"] != sequence + 1:
             connection("Sequence gap - restart to resync")
             return
 
@@ -61,6 +67,7 @@ async def display(ticker):
         lines = [
             ticker,
             f"Status: {status}",
+            f"History saved: {history_count:,} unique trades" if history_count is not None else "History saved: loading...",
             f"Recorded this run: {trades:,} trades | {updates:,} book deltas",
             f"Trade volume this run: {contracts:,.2f} contracts",
             "",

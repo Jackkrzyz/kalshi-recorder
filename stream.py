@@ -64,7 +64,7 @@ async def record_with_reconnect(ticker):
         if time.monotonic() - started >= 60:
             delay = 1
 
-        print(f"Disconnected; reconnecting in {delay} seconds...")
+        tui.connection(f"Disconnected; retrying in {delay}s")
         await asyncio.sleep(delay)
         delay = min(delay * 2, 30)
 
@@ -94,8 +94,7 @@ async def record_stream(ticker):
             },
         }))
 
-        print(f"Connected; requested trades and order book for {ticker}")
-
+        logging.info("Connected; requested trades and order book for %s", ticker)
         with output.open("a", encoding="utf-8") as file:
             async for raw_message in websocket:
                 received_at = datetime.now(timezone.utc).isoformat()
@@ -114,10 +113,11 @@ async def record_stream(ticker):
                 message_type = message.get("type")
 
                 if message_type == "subscribed":
-                    print("Subscription confirmed:", message)
+                    logging.info("Subscription confirmed: %s", message)
                 elif message_type == "orderbook_snapshot":
-                    print("Initial order book snapshot saved")
+                    logging.info("Initial order book snapshot saved")
                 elif message_type == "error":
                     raise RuntimeError(f"Kalshi subscription error: {message}")
 
-    print("WebSocket connection closed")
+    
+    logging.info("WebSocket connection closed")

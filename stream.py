@@ -5,6 +5,8 @@ import logging
 import os
 import time
 import uuid
+import websockets.exceptions
+import tui
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -17,7 +19,7 @@ WS_URL = "wss://external-api-ws.kalshi.com/trade-api/ws/v2"
 
 logging.basicConfig(
     filename="recorder_errors.log",
-    level=logging.ERROR,
+    level=logging.INFO,
     format="%(asctime)s %(levelname)s %(message)s",
 )
 
@@ -46,8 +48,28 @@ def auth_headers(private_key):
         "KALSHI-ACCESS-SIGNATURE": base64.b64encode(signature).decode(),
     }
 
+async def record_with_reconnect(ticker):
+    delay = 1
+
+    while True:
+        started = time.monotonic()
+
+        try:
+            await record_stream(ticker)
+            logging.warning("WebSocket closed normally")
+        except (OSError, TimeoutError, websockets.exceptions.WebSocketException):
+            logging.exception("WebSocket connection failed")
+
+        # A connection that lasted a minute counts as stable.
+        if time.monotonic() - started >= 60:
+            delay = 1
+
+        tui.connection(f"Disconnected; retrying in {delay}s")
+        await asyncio.sleep(delay)
+        delay = min(delay * 2, 30)
 
 async def record_stream(ticker):
+    tui.connection("Connecting")
     private_key = serialization.load_pem_private_key(
         Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
         password=None,
@@ -72,8 +94,7 @@ async def record_stream(ticker):
             },
         }))
 
-        print(f"Connected; requested trades and order book for {ticker}")
-
+        logging.info("Connected; requested trades and order book for %s", ticker)
         with output.open("a", encoding="utf-8") as file:
             async for raw_message in websocket:
                 received_at = datetime.now(timezone.utc).isoformat()
@@ -87,13 +108,16 @@ async def record_stream(ticker):
                 file.write(json.dumps(record) + "\n")
                 file.flush()
 
+                tui.record(message)
+
                 message_type = message.get("type")
 
                 if message_type == "subscribed":
-                    print("Subscription confirmed:", message)
+                    logging.info("Subscription confirmed: %s", message)
                 elif message_type == "orderbook_snapshot":
-                    print("Initial order book snapshot saved")
+                    logging.info("Initial order book snapshot saved")
                 elif message_type == "error":
                     raise RuntimeError(f"Kalshi subscription error: {message}")
 
-    print("WebSocket connection closed")
+    
+    logging.info("WebSocket connection closed")

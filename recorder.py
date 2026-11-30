@@ -4,10 +4,12 @@ Pull and save a Kalshi market's trade history and orderbook
 
 import requests
 import time
+import logging
 import json
 from pathlib import Path
 from datetime import datetime, timezone
 import asyncio
+import tui
 
 #
 #
@@ -63,6 +65,16 @@ def pull_trades(ticker):
         params["min_ts"] = max(0, latest_trade_ts - 60)
     
     total_saved = 0
+    trades_file = data_dir / f"{market}_trades.jsonl"
+    seen_trade_ids = set()
+    if trades_file.exists():
+        with trades_file.open("r", encoding="utf-8") as file:
+            for line in file:
+                if line.strip():
+                    record = json.loads(line)
+                    seen_trade_ids.add(record["trade"]["trade_id"])
+    tui.history_saved(len(seen_trade_ids))
+
     with requests.Session() as session:
         while True:
             response = session.get(
@@ -74,7 +86,7 @@ def pull_trades(ticker):
             # Handle Rate Limits
             if response.status_code == 429:
                 delay = 0.5
-                print(f"Rate limited. Retrying this page in {delay} seconds...")
+                logging.warning(f"Rate limited. Retrying this page in {delay} seconds...")
                 time.sleep(delay)
                 continue
 
@@ -96,23 +108,15 @@ def pull_trades(ticker):
                 else:
                     latest_trade_ts = max(latest_trade_ts, page_latest_ts)
                 
-                print (
+                logging.info(
                     f"Fetched {len(trades)} trades | "
                     f"oldest: {min(timestamps).isoformat()} | "
                     f"newest: {max(timestamps).isoformat()} | "
                     f"more pages: {bool(data.get('cursor'))}"
                 )
             else:
-                print("Fetched 0 trades")
+                logging.info("Fetched 0 trades")
 
-            trades_file = data_dir / f"{market}_trades.jsonl"
-            seen_trade_ids = set()
-            if trades_file.exists():
-                with trades_file.open("r", encoding="utf-8") as file:
-                    for line in file:
-                        if line.strip():
-                            record = json.loads(line)
-                            seen_trade_ids.add(record["trade"]["trade_id"])
             received_at = datetime.now(timezone.utc).isoformat()
             saved_count = 0
             
@@ -134,11 +138,12 @@ def pull_trades(ticker):
                     saved_count += 1
 
             total_saved += saved_count
+            tui.history_saved(len(seen_trade_ids))
 
             # Handle multiple pages of trades
             cursor = data.get("cursor")
             if not cursor:
-                print("Backfill complete: no more pages")
+                logging.info("Backfill complete: no more pages")
                 break
             params["cursor"] = cursor
             time.sleep(1)

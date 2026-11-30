@@ -6,6 +6,7 @@ import os
 import time
 import uuid
 import websockets.exceptions
+import tui
 from datetime import datetime, timezone
 from pathlib import Path
 
@@ -68,6 +69,7 @@ async def record_with_reconnect(ticker):
         delay = min(delay * 2, 30)
 
 async def record_stream(ticker):
+    tui.connection("Connecting")
     private_key = serialization.load_pem_private_key(
         Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
         password=None,
@@ -106,6 +108,8 @@ async def record_stream(ticker):
                 }
                 file.write(json.dumps(record) + "\n")
                 file.flush()
+
+                tui.record(message)
 
                 message_type = message.get("type")
 

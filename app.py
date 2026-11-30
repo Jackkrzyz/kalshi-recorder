@@ -1,5 +1,11 @@
 import requests
 import time
+import json
+from pathlib import Path
+from datetime import datetime, timezone
+
+data_dir = Path("data")
+data_dir.mkdir(exist_ok=True)
 
 BASE_URL = "https://external-api.kalshi.com/trade-api/v2"
 
@@ -40,7 +46,34 @@ with requests.Session() as session:
         retries = 0
         data = response.json()
         trades = data["trades"]
-        all_trades.extend(trades)
+
+        trades_file = data_dir / f"{market}_trades.jsonl"
+        seen_trade_ids = set()
+        if trades_file.exists():
+            with trades_file.open("r", encoding="utf-8") as file:
+                for line in file:
+                    if line.strip():
+                        record = json.loads(line)
+                        seen_trade_ids.add(record["trade"]["trade_id"])
+        received_at = datetime.now(timezone.utc).isoformat()
+        saved_count = 0
+
+        with trades_file.open("a", encoding="utf-8") as file:
+            for trade in trades:
+                trade_id = trade["trade_id"]
+
+                if trade_id in seen_trade_ids:
+                    continue
+
+                record = {
+                    "received_at": received_at,
+                    "trade": trade,
+                }
+                file.write(json.dumps(record) + "\n")
+
+                seen_trade_ids.add(trade_id)
+                saved_count += 1
+
         print(f"Pulled {len(trades)} trades. Total: {len(all_trades)}")
 
         # Handle multiple pages of trades
@@ -51,6 +84,14 @@ with requests.Session() as session:
         time.sleep(1)
 
 orderbook.raise_for_status()
+snapshot = {
+    "ticker": market,
+    "recieved_at": datetime.now(timezone.utc).isoformat(),
+    "orderbook": orderbook.json(),
+}
+
+with (data_dir / f"{market}_orderbooks.jsonl").open("a") as file:
+    file.write(json.dumps(snapshot) + "\n")
 
 OBdata = orderbook.json()
 

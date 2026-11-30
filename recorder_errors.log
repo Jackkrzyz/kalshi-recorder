@@ -1,0 +1,139 @@
+2026-11-29 22:36:01,522 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 29, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 52, in record_stream
+    Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
+         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/os.py", line 717, in __getitem__
+    raise KeyError(key) from None
+KeyError: 'KALSHI_PRIVATE_KEY_PATH'
+2026-11-29 22:36:18,490 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 29, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 52, in record_stream
+    Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jack/aapppiii.txt'
+2026-11-29 22:40:51,304 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 52, in record_stream
+    Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/home/jack/aapppiii.txt'
+2026-11-29 22:42:21,436 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 52, in record_stream
+    Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
+         ~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "<frozen os>", line 717, in __getitem__
+KeyError: 'KALSHI_PRIVATE_KEY_PATH'
+2026-11-29 22:42:37,963 ERROR WebSocket recorder failed
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 52, in record_stream
+    Path(os.environ["KALSHI_PRIVATE_KEY_PATH"]).read_bytes(),
+    ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^
+  File "/usr/lib/python3.13/pathlib/_abc.py", line 625, in read_bytes
+    with self.open(mode='rb') as f:
+         ~~~~~~~~~^^^^^^^^^^^
+  File "/usr/lib/python3.13/pathlib/_local.py", line 539, in open
+    return io.open(self, mode, buffering, encoding, errors, newline)
+           ~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+FileNotFoundError: [Errno 2] No such file or directory: '/api.txt'
+2026-11-29 23:04:17,436 ERROR WebSocket recorder failed
+TimeoutError: timed out while closing connection
+
+The above exception was the direct cause of the following exception:
+
+Traceback (most recent call last):
+  File "/home/jack/projects/school/cs193/kalshi-recorder/app.py", line 32, in <module>
+    asyncio.run(stream.record_stream(ticker))
+    ~~~~~~~~~~~^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 195, in run
+    return runner.run(main)
+           ~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/runners.py", line 118, in run
+    return self._loop.run_until_complete(task)
+           ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~^^^^^^
+  File "/usr/lib/python3.13/asyncio/base_events.py", line 725, in run_until_complete
+    return future.result()
+           ~~~~~~~~~~~~~^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/stream.py", line 78, in record_stream
+    async for raw_message in websocket:
+    ...<18 lines>...
+            raise RuntimeError(f"Kalshi subscription error: {message}")
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 238, in __aiter__
+    yield await self.recv()
+          ^^^^^^^^^^^^^^^^^
+  File "/home/jack/projects/school/cs193/kalshi-recorder/.venv/lib/python3.13/site-packages/websockets/asyncio/connection.py", line 323, in recv
+    raise self.close_exc
+websockets.exceptions.ConnectionClosedError: sent 1011 (internal error) keepalive ping timeout; no close frame received
